@@ -182,12 +182,12 @@ Draft of the instructions, for your review:
 
 Success criteria:
 
-- [ ] Stub-model tests cover an approval that pays, a decline and a referral
-- [ ] In a stub-model test the agent tries to pay an over-limit claim: the payment is refused, the model gets the reason, and no payment is saved
-- [ ] A test shows the steps saved in order under the run's thread id
-- [ ] A test shows the no-argument command works only waiting claims, in queue order
-- [ ] A test shows the agent's tools are exactly the five above
-- [ ] `uv run -m agent CLM-1001` with the real model records a decision, a reason of two or three sentences and a policy section
+- [x] Stub-model tests cover an approval that pays, a decline and a referral
+- [x] In a stub-model test the agent tries to pay an over-limit claim: the payment is refused, the model gets the reason, and no payment is saved
+- [x] A test shows the steps saved in order under the run's thread id
+- [x] A test shows the no-argument command works only waiting claims, in queue order
+- [x] A test shows the agent's tools are exactly the five above
+- [x] `uv run -m agent CLM-1001` with the real model records a decision, a reason of two or three sentences and a policy section (checked with `MODEL_NAME=openrouter/free`)
 
 ## Phase 4: The dashboard
 
