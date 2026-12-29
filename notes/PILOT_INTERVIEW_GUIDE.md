@@ -1,6 +1,6 @@
 # The claims pilot: interview guide
 
-How the UnderCover pilot works, why it's built this way, what else could have been done, and how to talk about it. It describes the code as of commit `cec6f8f`.
+How the UnderCover pilot works, why it's built this way, what else could have been done, and how to talk about it. It describes the code as of commit `c8b0f93`.
 
 Contents:
 
@@ -260,7 +260,7 @@ Works one claim, or every waiting claim in order, and prints one line for each.
 
 ## 7. How it's tested
 
-At commit `cec6f8f`: 34 Python tests, 17 dashboard tests and 4 browser tests, with 99% and 98% statement coverage.
+At commit `c8b0f93`: 34 Python tests, 17 dashboard tests and 4 browser tests, with 99% and 98% statement coverage.
 
 - **Rules:** each one is tested through the real API with a temporary database. This includes the edges: $1,000.00 passes and $1,000.01 is blocked.
 - **The agent:** a stub model plays a fixed script of replies. The tools, API, rules and database are all real, so only the model is replaced. One script tries to pay $2,500 and is refused.
