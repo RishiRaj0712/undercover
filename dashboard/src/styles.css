@@ -1,0 +1,295 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f0f4f5, #04232e);
+  --panel: light-dark(#ffffff, #000000);
+  --ink: light-dark(#073b4c, #cdd8db);
+  --muted: light-dark(#47646f, #9db3ba);
+  --link: light-dark(#0d6b8a, #6cc9e6);
+  --row: light-dark(#f0f4f5, #04232e);
+  --alert: light-dark(#b81f48, #ff8fa8);
+  --midnight: #073b4c;
+  --sea-green: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --cerulean: #118ab2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    16px/1.5 "Instrument Sans",
+    system-ui,
+    sans-serif;
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cerulean);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.mono {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.925em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+[role="alert"] {
+  color: var(--alert);
+  font-weight: 600;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 32px;
+  padding: 20px 32px 0;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+main {
+  display: grid;
+  gap: 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+}
+
+main > * {
+  min-width: 0;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.state {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  color: var(--midnight);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.state.waiting {
+  background: var(--cerulean);
+  color: #ffffff;
+}
+
+.state.in_progress {
+  background: var(--marigold);
+}
+
+.state.waiting_for_sign_off {
+  background: var(--coral);
+}
+
+.state.decided {
+  background: var(--sea-green);
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.counts dd {
+  margin: 8px 0 0;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+}
+
+th,
+td {
+  padding: 8px 12px 8px 0;
+  vertical-align: top;
+}
+
+.amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.queue {
+  min-width: 960px;
+}
+
+.queue th,
+.queue td {
+  padding: 10px 12px;
+}
+
+.queue tbody tr {
+  position: relative;
+}
+
+.queue tbody tr:hover {
+  background: var(--row);
+}
+
+.queue td:first-child {
+  white-space: nowrap;
+}
+
+.queue a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.stack .panel {
+  display: grid;
+  gap: 12px;
+}
+
+blockquote {
+  margin: 0;
+  max-width: 65ch;
+  font-family: "Instrument Serif", serif;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 20px;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.plain {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outcome {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.instructions {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font:
+    0.875rem/1.6 "JetBrains Mono",
+    monospace;
+}
+
+@media (max-width: 860px) {
+  .top,
+  main {
+    padding-inline: 16px;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

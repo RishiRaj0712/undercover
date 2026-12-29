@@ -213,14 +213,14 @@ State colors: Cerulean for waiting, Marigold for in progress, Coral for waiting 
 
 Success criteria:
 
-- [ ] The queue shows 25 rows in order, and the four counts add up to 25
-- [ ] Opening `CLM-1001` shows its story, 3 items, 4 documents, Premium policy and earlier claim
-- [ ] A claim with no decision says so, and a decided one shows all its decision fields
-- [ ] Money reads like $1,250.00 everywhere
-- [ ] The instructions page has no input or button
-- [ ] When the backend is down, each page says it can't be reached
-- [ ] vitest covers all three pages and the backend-down message
-- [ ] In the browser, all pages read well in light and dark mode, with no console errors
+- [x] The queue shows 25 rows in order, and the four counts add up to 25
+- [x] Opening `CLM-1001` shows its story, 3 items, 4 documents, Premium policy and earlier claim
+- [x] A claim with no decision says so, and a decided one shows all its decision fields
+- [x] Money reads like $1,250.00 everywhere
+- [x] The instructions page has no input or button
+- [x] When the backend is down, each page says it can't be reached
+- [x] vitest covers all three pages and the backend-down message
+- [x] In the browser, all pages read well in light and dark mode, with no console errors
 
 ## Phase 5: Live steps and sign-off
 
