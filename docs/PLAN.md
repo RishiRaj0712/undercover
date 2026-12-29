@@ -254,13 +254,13 @@ Files: `playwright.config.ts`, `dashboard/vite.config.ts`, `e2e/pilot.spec.ts` i
 3. Reset the working database and run the full queue with the real model.
 4. Finish `docs/STATUS.md`: what's built, every command and the known limits.
 
-Success criteria:
+Success criteria (the two open ones need OpenRouter credit):
 
-- [ ] Tests cover the queue, a claim whose steps arrive live, the instructions, and a blocked payment followed by a sign-off
-- [ ] After the tests run, the working database is unchanged
+- [x] Tests cover the queue, a claim whose steps arrive live, the instructions, and a blocked payment followed by a sign-off
+- [x] After the tests run, the working database is unchanged
 - [ ] After `uv run -m agent` on the full queue, every claim is decided or waiting for sign-off
 - [ ] Every approval of $1,000 or less is paid the exact payout, and nothing over $1,000 is paid without a sign-off
-- [ ] `npm run check` passes in full, with coverage of 80% or more and no rule or threshold changed
+- [x] `npm run check` passes in full, with coverage of 80% or more and no rule or threshold changed
 
 ## Limits to know about
 
