@@ -236,10 +236,10 @@ Files: `dashboard/src/Steps.tsx`, `dashboard/src/SignOff.tsx`, `ClaimPage.tsx`.
 
 Success criteria:
 
-- [ ] With `CLM-1002` open, `uv run -m agent CLM-1002` makes steps appear and the state change without a refresh
-- [ ] On an over-limit approval, signing off as Dana Whitfield shows the name, the time and the amount paid
-- [ ] The sign-off panel is absent from claims in the other three states
-- [ ] vitest covers the steps, the panel, the disabled button and a refusal from the backend
+- [x] With `CLM-1002` open, `uv run -m agent CLM-1002` makes steps appear and the state change without a refresh (checked with `MODEL_NAME=openrouter/free`)
+- [x] On an over-limit approval, signing off as Dana Whitfield shows the name, the time and the amount paid
+- [x] The sign-off panel is absent from claims in the other three states
+- [x] vitest covers the steps, the panel, the disabled button and a refusal from the backend
 
 ## Phase 6: End-to-end tests and the full queue
 

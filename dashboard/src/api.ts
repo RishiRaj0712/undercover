@@ -2,8 +2,10 @@ import type {
   Claim,
   ClaimFile,
   ClaimSummary,
+  Handler,
   Policy,
   PreviousClaim,
+  Step,
 } from "./types";
 
 const UNREACHABLE = "The backend can't be reached. Trying again.";
@@ -22,15 +24,29 @@ export async function loadQueue() {
 
 export async function loadClaimFile(claimId: string): Promise<ClaimFile> {
   const claim = (await request(`/claims/${claimId}`)) as Claim;
-  const [policy, history] = await Promise.all([
+  const [policy, history, steps] = await Promise.all([
     request(`/policies/${claim.policy_id}`),
     request(`/customers/${claim.customer_id}/claims`),
+    request(`/claims/${claimId}/steps`),
   ]);
   return {
     claim,
     policy: policy as Policy,
     history: history as PreviousClaim[],
+    steps: steps as Step[],
   };
+}
+
+export async function loadHandlers() {
+  return (await request("/handlers")) as Handler[];
+}
+
+export async function signOff(claimId: string, handlerId: string) {
+  await request(`/claims/${claimId}/sign-off`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ handler_id: handlerId }),
+  });
 }
 
 export async function loadInstructions() {

@@ -67,8 +67,22 @@ export interface PreviousClaim {
   amount_paid: number;
 }
 
+export interface Handler {
+  handler_id: string;
+  name: string;
+}
+
+export interface Step {
+  step_id: number;
+  kind: "tool_call" | "tool_result" | "message";
+  name: string;
+  content: string;
+  recorded_at: string;
+}
+
 export interface ClaimFile {
   claim: Claim;
   policy: Policy;
   history: PreviousClaim[];
+  steps: Step[];
 }

@@ -42,6 +42,11 @@ export const summary = (values: Partial<Claim>) => ({
 });
 
 const RECORDS: Record<string, unknown> = {
+  "/api/claims/CLM-1001/steps": [],
+  "/api/handlers": [
+    { handler_id: "HND-01", name: "Dana Whitfield" },
+    { handler_id: "HND-02", name: "Marcus Oyelaran" },
+  ],
   "/api/policies/POL-2001": {
     policy_id: "POL-2001",
     plan: "premium",

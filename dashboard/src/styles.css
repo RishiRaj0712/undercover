@@ -283,6 +283,57 @@ blockquote {
     monospace;
 }
 
+.steps {
+  gap: 8px;
+}
+
+summary {
+  cursor: pointer;
+}
+
+.content {
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--page);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+select,
+button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+}
+
+select {
+  background: var(--page);
+  color: var(--ink);
+}
+
+button {
+  background: var(--sea-green);
+  color: var(--midnight);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 @media (max-width: 860px) {
   .top,
   main {

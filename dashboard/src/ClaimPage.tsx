@@ -2,7 +2,9 @@ import { useCallback } from "react";
 import { loadClaimFile } from "./api";
 import { DecisionPanel } from "./DecisionPanel";
 import { date, label, money } from "./format";
+import { SignOff } from "./SignOff";
 import { StateLabel } from "./StateLabel";
+import { Steps } from "./Steps";
 import type { Claim, Policy, PreviousClaim } from "./types";
 import { usePolling } from "./usePolling";
 
@@ -146,6 +148,14 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
             </div>
             <div className="stack">
               <DecisionPanel claim={file.claim} />
+              {file.claim.state === "waiting_for_sign_off" &&
+                file.claim.decision && (
+                  <SignOff
+                    claimId={claimId}
+                    payout={file.claim.decision.payout}
+                  />
+                )}
+              <Steps steps={file.steps} />
             </div>
           </div>
         </>

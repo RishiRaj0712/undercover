@@ -13,11 +13,15 @@ const moment = new Intl.DateTimeFormat("en-US", {
   timeStyle: "short",
 });
 
+const clock = new Intl.DateTimeFormat("en-US", { timeStyle: "medium" });
+
 export const money = (amount: number) => dollars.format(amount);
 
 export const date = (value: string) => day.format(new Date(value));
 
 export const dateTime = (value: string) => moment.format(new Date(value));
+
+export const time = (value: string) => clock.format(new Date(value));
 
 /** Turns a value such as "trip_delay" into "Trip delay". */
 export function label(value: string) {

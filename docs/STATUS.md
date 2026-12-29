@@ -1,12 +1,12 @@
 # Status
 
-The pilot is being built to `docs/PLAN.md`. Phases 1 to 4 of 6 are done.
+The pilot is being built to `docs/PLAN.md`. Phases 1 to 5 of 6 are done.
 
 ## What's built
 
 - `backend/`: loads `data/` into SQLite and serves the claims, policies, claim history, handlers and the agent's instructions. It records steps, decisions, payments and sign-offs, and blocks a payment over $1,000 until a handler signs off
 - `agent/`: decides claims from the policy wording, pays approvals of $1,000 or less, and records each step in the backend
-- `dashboard/`: the queue, each claim with its decision, and the agent's instructions, updated every 2 seconds
+- `dashboard/`: the queue, each claim with its decision and the agent's steps, sign-off for payouts over $1,000, and the agent's instructions. Pages update every 2 seconds
 - `e2e/`: a browser test of the queue
 
 ## How to run it
