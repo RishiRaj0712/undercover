@@ -111,6 +111,11 @@ def test_every_operation_follows_the_standard():
         "get_claim_history",
         "list_handlers",
         "get_instructions",
+        "start_claim",
+        "record_step",
+        "decide_claim",
+        "pay_claim",
+        "sign_off_claim",
     }
     for route in routes:
         assert route.operation_id == route.name

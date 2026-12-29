@@ -1,12 +1,16 @@
 """What the API takes and returns."""
 
-from typing import Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel
+from pydantic import AfterValidator, BaseModel, Field, model_validator
 
 State = Literal["waiting", "in_progress", "waiting_for_sign_off", "decided"]
 Outcome = Literal["approve", "decline", "refer"]
 StepKind = Literal["tool_call", "tool_result", "message"]
+Money = Annotated[
+    float, Field(ge=0, allow_inf_nan=False), AfterValidator(lambda x: round(x, 2))
+]
+Text = Annotated[str, Field(min_length=1)]
 
 
 class Item(BaseModel):
@@ -115,3 +119,36 @@ class Step(BaseModel):
 
 class Instructions(BaseModel):
     text: str
+
+
+class StartRequest(BaseModel):
+    thread_id: Text
+
+
+class StepRequest(BaseModel):
+    kind: StepKind
+    name: Text
+    content: str
+
+
+class DecisionRequest(BaseModel):
+    decision: Outcome
+    payout: Money
+    reason: Text
+    policy_section: Text
+
+    @model_validator(mode="after")
+    def check_payout(self) -> Self:
+        if self.decision == "approve" and self.payout == 0:
+            raise ValueError("An approval needs a payout above zero.")
+        if self.decision != "approve" and self.payout > 0:
+            raise ValueError("Only an approval has a payout. Use 0.")
+        return self
+
+
+class PaymentRequest(BaseModel):
+    amount: Money
+
+
+class SignOffRequest(BaseModel):
+    handler_id: Text

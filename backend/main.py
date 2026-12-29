@@ -6,17 +6,24 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from backend import rules
 from backend.db import BACKEND, DATA, Database, database_path, fetch_one, seed
 from backend.models import (
     Claim,
     ClaimSummary,
+    Decision,
+    DecisionRequest,
     Handler,
     Instructions,
+    Payment,
+    PaymentRequest,
     Policy,
     PreviousClaim,
+    SignOffRequest,
+    StartRequest,
     Step,
+    StepRequest,
 )
-from backend.rules import load_claim
 
 
 @asynccontextmanager
@@ -39,7 +46,7 @@ def health() -> dict[str, str]:
 def list_claims(db: Database) -> list[ClaimSummary]:
     """List the claims in queue order, with where each one stands."""
     rows = db.execute("SELECT claim_id FROM claims ORDER BY position").fetchall()
-    claims = [load_claim(db, row["claim_id"]) for row in rows]
+    claims = [rules.load_claim(db, row["claim_id"]) for row in rows]
     return [
         ClaimSummary(
             **claim.model_dump(exclude={"decision"}),
@@ -52,17 +59,47 @@ def list_claims(db: Database) -> list[ClaimSummary]:
 @app.get("/api/claims/{claim_id}", operation_id="get_claim")
 def get_claim(claim_id: str, db: Database) -> Claim:
     """Get one claim in full, with its decision, sign-off and payment."""
-    return load_claim(db, claim_id)
+    return rules.load_claim(db, claim_id)
 
 
 @app.get("/api/claims/{claim_id}/steps", operation_id="list_steps")
 def list_steps(claim_id: str, db: Database) -> list[Step]:
     """List the steps the agent has taken on a claim, in order."""
-    load_claim(db, claim_id)
+    rules.load_claim(db, claim_id)
     rows = db.execute(
         "SELECT * FROM steps WHERE claim_id = ? ORDER BY step_id", (claim_id,)
     )
     return [Step(**row) for row in rows]
+
+
+@app.post("/api/claims/{claim_id}/start", operation_id="start_claim")
+def start_claim(claim_id: str, request: StartRequest, db: Database) -> Claim:
+    """Start work on a claim, under the thread id of the agent's run."""
+    return rules.start(db, claim_id, request.thread_id)
+
+
+@app.post("/api/claims/{claim_id}/steps", operation_id="record_step")
+def record_step(claim_id: str, request: StepRequest, db: Database) -> Step:
+    """Record a step the agent has taken on a claim."""
+    return rules.record_step(db, claim_id, request)
+
+
+@app.post("/api/claims/{claim_id}/decision", operation_id="decide_claim")
+def decide_claim(claim_id: str, request: DecisionRequest, db: Database) -> Decision:
+    """Record the decision on a claim, with a payout of 0 unless it is approved."""
+    return rules.decide(db, claim_id, request)
+
+
+@app.post("/api/claims/{claim_id}/payment", operation_id="pay_claim")
+def pay_claim(claim_id: str, request: PaymentRequest, db: Database) -> Payment:
+    """Pay an approved claim its exact payout."""
+    return rules.pay(db, claim_id, request.amount)
+
+
+@app.post("/api/claims/{claim_id}/sign-off", operation_id="sign_off_claim")
+def sign_off_claim(claim_id: str, request: SignOffRequest, db: Database) -> Claim:
+    """Sign off a payout over the limit as a handler, and pay it."""
+    return rules.sign_off(db, claim_id, request.handler_id)
 
 
 @app.get("/api/policies/{policy_id}", operation_id="get_policy")

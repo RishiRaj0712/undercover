@@ -121,15 +121,15 @@ Rules:
 
 Success criteria:
 
-- [ ] A test takes a claim through start, steps, a $420.00 approval and payment, and checks the state after each
-- [ ] A payout of exactly $1,000.00 is paid without sign-off
-- [ ] A payout of $1,000.01 returns 409 on payment, saves no payment, and leaves the claim waiting for sign-off
-- [ ] After sign-off that claim is decided and paid once, with the handler and the time saved
-- [ ] Payment returns 409 for a wrong amount, a second payment, and a declined, referred or undecided claim
-- [ ] Sign-off returns 409 for a claim that doesn't need it, and 404 for an unknown handler
-- [ ] An approval of $0 and a decline of $50 both return 422
-- [ ] A second decision on the same claim returns 409
-- [ ] The blocked payment and the sign-off also work with real requests to the running backend
+- [x] A test takes a claim through start, steps, a $420.00 approval and payment, and checks the state after each
+- [x] A payout of exactly $1,000.00 is paid without sign-off
+- [x] A payout of $1,000.01 returns 409 on payment, saves no payment, and leaves the claim waiting for sign-off
+- [x] After sign-off that claim is decided and paid once, with the handler and the time saved
+- [x] Payment returns 409 for a wrong amount, a second payment, and a declined, referred or undecided claim
+- [x] Sign-off returns 409 for a claim that doesn't need it, and 404 for an unknown handler
+- [x] An approval of $0 and a decline of $50 both return 422
+- [x] A second decision on the same claim returns 409
+- [x] The blocked payment and the sign-off also work with real requests to the running backend
 
 ## Phase 3: The agent
 

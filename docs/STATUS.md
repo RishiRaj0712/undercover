@@ -1,10 +1,10 @@
 # Status
 
-The pilot is being built to `docs/PLAN.md`. Phase 1 of 6 is done.
+The pilot is being built to `docs/PLAN.md`. Phases 1 and 2 of 6 are done.
 
 ## What's built
 
-- `backend/`: loads `data/` into SQLite and serves the claims, policies, claim history, handlers and the agent's instructions
+- `backend/`: loads `data/` into SQLite and serves the claims, policies, claim history, handlers and the agent's instructions. It records steps, decisions, payments and sign-offs, and blocks a payment over $1,000 until a handler signs off
 - `agent/`, `dashboard/` and `e2e/`: still the hello-world skeleton
 
 ## How to run it
